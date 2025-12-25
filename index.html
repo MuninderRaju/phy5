@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TET Physics Mock Test - Part 5</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Arial, sans-serif; background: #fff3e0; padding: 20px; line-height: 1.6; }
+        .container { max-width: 900px; margin: 0 auto; background: white; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); overflow: hidden; }
+        .header { background: linear-gradient(135deg, #e65100, #fb8c00); color: white; padding: 25px; text-align: center; }
+        .timer-bar { background: #ffe0b2; padding: 15px; display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #ffcc80; position: sticky; top: 0; z-index: 100; }
+        .quiz-body { padding: 25px; }
+        .question-card { margin-bottom: 30px; padding: 20px; border: 1px solid #eee; border-radius: 10px; background: #fff; border-left: 5px solid #e65100; }
+        .question-text { font-size: 1.1rem; font-weight: 600; margin-bottom: 15px; color: #333; }
+        .option-item label { display: block; padding: 12px; border: 1px solid #ddd; border-radius: 8px; cursor: pointer; transition: 0.3s; margin-bottom: 10px; }
+        .option-item label:hover { background: #fff3e0; border-color: #e65100; }
+        #submit-btn { width: 100%; padding: 15px; background: #e65100; color: white; border: none; border-radius: 8px; font-size: 1.2rem; cursor: pointer; font-weight: bold; }
+        #result-section { display: none; padding: 30px; text-align: center; }
+        .score-circle { width: 150px; height: 150px; border-radius: 50%; background: #e65100; color: white; display: flex; align-items: center; justify-content: center; font-size: 2.2rem; margin: 20px auto; font-weight: bold; }
+        .review-card { padding: 20px; margin-bottom: 20px; border-radius: 10px; text-align: left; border: 1px solid #ddd; }
+        .correct-card { border-left: 5px solid #28a745; background: #f4fff6; }
+        .wrong-card { border-left: 5px solid #dc3545; background: #fff5f5; }
+        .footer { background: #333; color: white; padding: 25px; text-align: center; font-size: 0.9rem; border-top: 4px solid #e65100; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>TET Physics Paper-2: Part 5</h1>
+        <p>Sound (ధ్వని) - Application Questions (Bilingual)</p>
+    </div>
+
+    <div class="timer-bar">
+        <div id="timer" style="font-weight: bold; color: #bf360c; font-size: 1.2rem;">Time Left: 30:00</div>
+        <div id="q-counter">Questions: 30</div>
+    </div>
+
+    <div class="quiz-body" id="quiz-area">
+        <form id="quizForm">
+            <div id="questions-container"></div>
+            <button type="button" id="submit-btn" onclick="submitQuiz()">Submit Results / ఫలితాలు</button>
+        </form>
+    </div>
+
+    <div id="result-section">
+        <h2>Physics Part 5 Results</h2>
+        <div class="score-circle" id="score-val">0%</div>
+        <p id="marks-summary" style="margin-bottom: 20px; font-size: 1.2rem;"></p>
+        <div id="review-container"></div>
+        <button onclick="location.reload()" style="padding: 10px 20px; cursor:pointer; background:#333; color:white; border:none; border-radius:5px;">Restart Test</button>
+    </div>
+
+    <div class="footer">
+        <p style="font-size: 1.1rem; font-weight: bold; margin-bottom: 5px;">A MUNINDER RAJU</p>
+        <p>HM CHINCHOLI B, NIRMAL DIST</p>
+        <p>Email: muninderadluri@gmail.com</p>
+    </div>
+</div>
+
+<script>
+    const questions = [
+        { q: "1. Sound is produced due to: | ధ్వని దేనివల్ల ఉత్పత్తి అవుతుంది?", options: ["Heating | వేడి చేయడం", "Vibrations | ప్రకంపనలు", "Cooling | చల్లబరచడం", "Electricity | విద్యుత్తు"], correct: 1 },
+        { q: "2. Sound waves cannot travel through: | ధ్వని తరంగాలు దేని ద్వారా ప్రయాణించలేవు?", options: ["Solids | ఘనపదార్థాలు", "Liquids | ద్రవపదార్థాలు", "Gases | వాయువులు", "Vacuum | శూన్యం"], correct: 3 },
+        { q: "3. The human audible range of frequency is: | మానవుడు వినగలిగే ధ్వని పౌనఃపున్య పరిధి ఎంత?", options: ["2 Hz - 200 Hz", "20 Hz - 20,000 Hz | 20 Hz - 20,000 Hz", "200 Hz - 2,000 Hz", "Above 20,000 Hz"], correct: 1 },
+        { q: "4. The speed of sound is maximum in: | ధ్వని వేగం దేనిలో అత్యధికంగా ఉంటుంది?", options: ["Steel (Solids) | ఉక్కు (ఘనపదార్థాలు)", "Water | నీరు", "Air | గాలి", "Vacuum"], correct: 0 },
+        { q: "5. Loudness of sound depends on its: | ధ్వని తీవ్రత (Loudness) దేనిపై ఆధారపడి ఉంటుంది?", options: ["Frequency | పౌనఃపున్యం", "Amplitude | కంపన పరిమితి", "Speed", "Wavelength"], correct: 1 },
+        { q: "6. Pitch of sound depends on its: | ధ్వని పిచ్ (Pitch) దేనిపై ఆధారపడి ఉంటుంది?", options: ["Amplitude", "Frequency | పౌనఃపున్యం", "Loudness", "Velocity"], correct: 1 },
+        { q: "7. The unit of frequency is: | పౌనఃపున్యం యొక్క ప్రమాణం ఏది?", options: ["Decibel", "Hertz | హెర్ట్జ్", "Metre", "Joule"], correct: 1 },
+        { q: "8. Sounds with frequency below 20 Hz are called: | 20 Hz కంటే తక్కువ పౌనఃపున్యం ఉన్న ధ్వనులను ఏమంటారు?", options: ["Ultrasonics", "Infrasonics | నిమ్నధ్వనులు", "Audible sounds", "Sonic boom"], correct: 1 },
+        { q: "9. The reflection of sound from a distant obstacle is called: | దూరం నుండి ధ్వని పరావర్తనం చెందడాన్ని ఏమంటారు?", options: ["Refraction", "Echo | ప్రతిధ్వని", "Pitch", "Vibration"], correct: 1 },
+        { q: "10. To hear a clear echo, the minimum distance of the obstacle should be: | స్పష్టమైన ప్రతిధ్వని వినడానికి అవరోధం కనీసం ఎంత దూరంలో ఉండాలి?", options: ["1.7 m", "17.2 m | 17.2 మీటర్లు", "34 m", "100 m"], correct: 1 },
+        { q: "11. SONAR works on the principle of: | సోనార్ (SONAR) ఏ సూత్రంపై పనిచేస్తుంది?", options: ["Refraction", "Reflection of sound | ధ్వని పరావర్తనం", "Interference", "Diffraction"], correct: 1 },
+        { q: "12. Which organ in humans produces sound? | మానవునిలో ధ్వనిని ఉత్పత్తి చేసే అవయవం ఏది?", options: ["Pharynx", "Larynx (Voice box) | స్వరపేటిక", "Trachea", "Diaphragm"], correct: 1 },
+        { q: "13. Unit of loudness of sound is: | ధ్వని తీవ్రతను దేనిలో కొలుస్తారు?", options: ["Hertz", "Decibel (dB) | డెసిబెల్", "Metre", "Watt"], correct: 1 },
+        { q: "14. Sound waves in air are: | గాలిలో ధ్వని తరంగాలు ఏ రకానికి చెందినవి?", options: ["Transverse | తిర్యక్ తరంగాలు", "Longitudinal | అనుదైర్ఘ్య తరంగాలు", "Electromagnetic", "None"], correct: 1 },
+        { q: "15. The persistence of sound in a hall due to multiple reflections is: | హాల్‌లో ధ్వని పదేపదే పరావర్తనం చెందడాన్ని ఏమంటారు?", options: ["Echo", "Reverberation | అనురణనం", "Resonance", "Refraction"], correct: 1 },
+        { q: "16. Bats use which type of sound to find their way? | గబ్బిలాలు ప్రయాణించడానికి ఏ రకమైన ధ్వనులను ఉపయోగిస్తాయి?", options: ["Infrasonics", "Ultrasonics | అతిధ్వనులు", "Audible", "None"], correct: 1 },
+        { q: "17. The change in frequency of sound due to the relative motion of source and observer is: | డాప్లర్ ప్రభావం (Doppler effect) దేనిని వివరిస్తుంది?", options: ["Change in amplitude", "Apparent change in frequency | పౌనఃపున్యంలో మార్పు", "Speed of sound", "Echo formation"], correct: 1 },
+        { q: "18. Which of the following has the highest pitch? | క్రింది వాటిలో దేనికి పిచ్ ఎక్కువగా ఉంటుంది?", options: ["Man's voice", "Woman's voice | స్త్రీ గొంతు", "Drum sound", "Lion's roar"], correct: 1 },
+        { q: "19. The velocity of sound in air at 0°C is approximately: | 0°C వద్ద గాలిలో ధ్వని వేగం సుమారుగా ఎంత?", options: ["300 m/s", "331 m/s | 331 మీ/సె", "344 m/s", "1500 m/s"], correct: 1 },
+        { q: "20. The part of the ear that vibrates when sound hits it is: | ధ్వని తగిలినప్పుడు స్పందించే చెవిలోని పొర ఏది?", options: ["Cochlea", "Pinna", "Eardrum (Tympanic membrane) | కర్ణభేరి", "Eustachian tube"], correct: 2 },
+        { q: "21. Supersonic speed means speed: | సూపర్ సోనిక్ వేగం అనగా:", options: ["Equal to sound", "Greater than speed of sound | ధ్వని వేగం కంటే ఎక్కువ", "Less than speed of sound", "None"], correct: 1 },
+        { q: "22. Ultrasonic waves are used in: | అతిధ్వనులను ఎక్కడ ఉపయోగిస్తారు?", options: ["ECHO cardiography", "Cleaning small parts", "Ultrasonography", "All of the above | పైవన్నీ"], correct: 3 },
+        { q: "23. Speed of sound increases with increase in: | ధ్వని వేగం దేనితో పాటు పెరుగుతుంది?", options: ["Temperature | ఉష్ణోగ్రత", "Humidity | ఆర్ద్రత", "Both A and B | A మరియు B రెండూ", "None"], correct: 2 },
+        { q: "24. The distance between two consecutive compressions is: | రెండు వరుస సంపీడనాల మధ్య దూరాన్ని ఏమంటారు?", options: ["Frequency", "Wavelength | తరంగదైర్ఘ్యం", "Amplitude", "Velocity"], correct: 1 },
+        { q: "25. Stethoscope works on the principle of: | స్టెతస్కోప్ ఏ సూత్రంపై పనిచేస్తుంది?", options: ["Single reflection", "Multiple reflection of sound | బహుళ పరావర్తనం", "Refraction", "Absorption"], correct: 1 },
+        { q: "26. High frequency sound corresponds to: | అధిక పౌనఃపున్యం దేనిని సూచిస్తుంది?", options: ["Low pitch", "High pitch | అధిక పిచ్", "High loudness", "Low amplitude"], correct: 1 },
+        { q: "27. Sound pollution starts beyond which level of sound? | ఏ స్థాయి దాటిన ధ్వనిని ధ్వని కాలుష్యంగా భావిస్తారు?", options: ["40 dB", "80 dB | 80 dB", "20 dB", "10 dB"], correct: 1 },
+        { q: "28. The quality of sound that distinguishes two sounds of same pitch and loudness is: | ఒకే పిచ్ మరియు తీవ్రత ఉన్న రెండు ధ్వనులను వేరు చేసే గుణం?", options: ["Amplitude", "Timbre / Quality | గుణము", "Frequency", "Wavelength"], correct: 1 },
+        { q: "29. What type of medium is required for sound to travel? | ధ్వని ప్రసరించడానికి ఎటువంటి యానకం అవసరం?", options: ["Elastic medium | స్థితిస్థాపక యానకం", "Transparent medium", "Empty space", "None"], correct: 0 },
+        { q: "30. The speed of sound in water is ____ than in air. | నీటిలో ధ్వని వేగం గాలికంటే ____.", options: ["Lower", "Higher | ఎక్కువ", "Equal", "Zero"], correct: 1 }
+    ];
+
+    function renderQuestions() {
+        const container = document.getElementById('questions-container');
+        questions.forEach((q, index) => {
+            let optionsHtml = q.options.map((opt, i) => `
+                <div class="option-item">
+                    <label><input type="radio" name="q${index}" value="${i}"> ${opt}</label>
+                </div>
+            `).join('');
+            container.innerHTML += `<div class="question-card"><div class="question-text">${q.q}</div>${optionsHtml}</div>`;
+        });
+    }
+
+    function submitQuiz() {
+        let score = 0;
+        let reviewHtml = "";
+        questions.forEach((q, index) => {
+            const selected = document.querySelector(`input[name="q${index}"]:checked`);
+            const userAns = selected ? parseInt(selected.value) : -1;
+            const isCorrect = userAns === q.correct;
+            if (isCorrect) score++;
+            reviewHtml += `<div class="review-card ${isCorrect ? 'correct-card' : 'wrong-card'}">
+                <p><strong>Question ${index + 1}:</strong> ${q.q}</p>
+                <p>Your Answer: ${userAns === -1 ? 'Not Answered' : q.options[userAns]}</p>
+                ${!isCorrect ? `<p style="color:green; font-weight:bold;">Correct Answer: ${q.options[q.correct]}</p>` : ''}
+            </div>`;
+        });
+        document.getElementById('quiz-area').style.display = 'none';
+        document.getElementById('result-section').style.display = 'block';
+        document.getElementById('score-val').innerText = `${((score/30)*100).toFixed(1)}%`;
+        document.getElementById('marks-summary').innerText = `You scored ${score} out of 30 / మీరు 30 కి ${score} మార్కులు సాధించారు.`;
+        document.getElementById('review-container').innerHTML = reviewHtml;
+        window.scrollTo(0,0);
+    }
+    window.onload = renderQuestions;
+</script>
+</body>
+</html>
